@@ -1,0 +1,42 @@
+name: Docker CI (No Matrix)
+
+on:
+	push:
+	pull_request:
+
+jobs:
+	backend:
+		name: Build backend image
+		runs-on: ubuntu-latest
+		steps:
+			- name: Check out repository
+				uses: actions/checkout@v4
+
+			- name: Set up Docker Buildx
+				uses: docker/setup-buildx-action@v3
+
+			- name: Build backend image
+				uses: docker/build-push-action@v6
+				with:
+					context: ./backend
+					file: ./backend/Dockerfile
+					push: false
+					tags: system-monitor-backend:ci
+
+	frontend:
+		name: Build frontend image
+		runs-on: ubuntu-latest
+		steps:
+			- name: Check out repository
+				uses: actions/checkout@v4
+
+			- name: Set up Docker Buildx
+				uses: docker/setup-buildx-action@v3
+
+			- name: Build frontend image
+				uses: docker/build-push-action@v6
+				with:
+					context: ./frontend
+					file: ./frontend/Dockerfile
+					push: false
+					tags: system-monitor-frontend:ci
